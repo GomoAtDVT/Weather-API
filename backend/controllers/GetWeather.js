@@ -19,7 +19,7 @@ export async function GetWeather(req, res) {
       return new Response("City not found", { status: 404 });
     } else {
       console.log("Data from API");
-      await redis.set(city, response.data);
+      await redis.set(city, JSON.stringify(response.data));
       res.json(response.data);
     }
   } catch (err) {
