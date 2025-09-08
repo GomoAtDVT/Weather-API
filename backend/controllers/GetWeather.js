@@ -15,6 +15,7 @@ export async function GetWeather(req, res) {
     );
 
     if (!response) {
+        res.json({ error: "City not found" });
       return new Response("City not found", { status: 404 });
     } else {
       console.log("Data from API");
